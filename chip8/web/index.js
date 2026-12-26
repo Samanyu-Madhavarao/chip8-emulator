@@ -20,47 +20,27 @@ const input = document.getElementById("fileinput")
 //load EmuWasm and handle main emulation
 async function run() {
     await init()
-    let chip8 = new wasm.EmuWasm()
+    const chip8 = new wasm.EmuWasm()
 
-    document.addEventListener("keydown", function(evt) {
-        chip8.keypress(evt, true)
-    }) 
-
-    document.addEventListener("keyup", function(evt) {
-        chip8.keypress(evt, false)
-    })
+    document.addEventListener("keydown", evt => chip8.keypress(evt, true))
+    document.addEventListener("keyup", evt => chip8.keypress(evt, false))
 
     input.addEventListener("change", function(evt) {
+        const file = evt.target.files[0]
+        if (!file) return
 
-    }, false)
+        const fr = new FileReader()
+        fr.onload = function() {
+            window.cancelAnimationFrame(anim_frame)
+            chip8.reset()
+            chip8.load_game(new Uint8Array(fr.result))
+            mainloop(chip8)
+        }
+        fr.readAsArrayBuffer(file)
+    })
 }
 
 run().catch(console.error)
-
-//loading file when button press
-input.addEventListener("change", function(evt) {
-    //prevents new game from rendering if one is already rendered
-    if (anim_frame != 0) {
-        window.cancelAnimationFrame(anim_frame)
-    }
-
-    let file = evt.target.files[0]
-    if(!file) {
-        alert("Failed to read file")
-        return
-    }
-
-    //Load in game as Uint8Arry and send to Wasm
-    let fr = new FileReader()
-    fr.onload = function(e) {
-        let buffer = fr.result
-        const rom = new Uint8Array(buffer)
-        chip8.reset()
-        chip8.load_game(rom)
-        mainloop(chip8)
-    }
-    fr.readAsArrayBuffer(file)
-}, false)
 
 //main emulation loop
 function mainloop(chip8) {
@@ -70,7 +50,7 @@ function mainloop(chip8) {
     chip8.tick_timers()
 
     //Clear canvas
-    ctx.fillStyle = "red"
+    ctx.fillStyle = "rgba(0, 0, 0, 0.4)"
     ctx.fillRect(0, 0, WIDTH * SCALE, HEIGHT * SCALE)
     ctx.fillStyle = "white"
     chip8.draw_screen(SCALE)
