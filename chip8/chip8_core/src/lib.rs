@@ -191,8 +191,8 @@ impl Emu {
             (5, _, _, 0) => { //SKIP VX == VY
                 //skips line next if the v register x matches v register y
                 let x = digit2 as usize;
-                let nn = (op & 0xFF) as u8;
-                if self.v_reg[x] == nn {
+                let y = digit3 as usize;
+                if self.v_reg[x] == self.v_reg[y] {
                     self.pc += 2;
                 }
             },
@@ -211,23 +211,23 @@ impl Emu {
             (8, _, _, 0) => { //VX = VY
                 //sets VX to value of VY
                 let x = digit2 as usize;
-                let y = digit2 as usize;
+                let y = digit3 as usize;
                 self.v_reg[x] = self.v_reg[y];
             },
             //bitwise operations - OR, AND, XOR
             (8, _, _, 1) => { //VX |= VY
                 let x = digit2 as usize;
-                let y = digit2 as usize;
+                let y = digit3 as usize;
                 self.v_reg[x] |= self.v_reg[y];
             },
             (8, _, _, 2) => { //VX &= VY
                 let x = digit2 as usize;
-                let y = digit2 as usize;
+                let y = digit3 as usize;
                 self.v_reg[x] &= self.v_reg[y];
             },
             (8, _, _, 3) => { //VX ^= VY
                 let x = digit2 as usize;
-                let y = digit2 as usize;
+                let y = digit3 as usize;
                 self.v_reg[x] ^= self.v_reg[y];
             },
             (8, _, _, 4) => { //VX += VY
