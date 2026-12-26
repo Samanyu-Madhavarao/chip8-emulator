@@ -15,6 +15,15 @@ const ctx = canvas.getContext("2d");
 ctx.fillStyle = "black"
 ctx.fillRect(0, 0, WIDTH * SCALE, HEIGHT * SCALE)
 
+const audio = new AudioContext()
+const beep = audio.createOscillator()
+const volume = audio.createGain()
+beep.type = "square"
+beep.frequency.value = 440
+volume.gain.value = 0
+beep.connect(volume).connect(audio.destination)
+beep.start()
+
 const input = document.getElementById("fileinput")
 
 //load EmuWasm and handle main emulation
@@ -29,6 +38,7 @@ async function run() {
         const file = evt.target.files[0]
         if (!file) return
 
+        audio.resume()
         const fr = new FileReader()
         fr.onload = function() {
             window.cancelAnimationFrame(anim_frame)
@@ -47,6 +57,7 @@ function mainloop(chip8) {
     for(let i = 0; i < TICKS_PER_FRAME; i++) {
         chip8.tick()
     }
+    volume.gain.value = chip8.is_beeping() ? 0.05 : 0
     chip8.tick_timers()
 
     //Clear canvas

@@ -112,6 +112,10 @@ impl Emu {
         &self.screen
     }
 
+    pub fn is_beeping(&self) -> bool {
+        self.st > 0
+    }
+
     pub fn keypress(&mut self, idx: usize, pressed: bool) {
         self.keys[idx] = pressed;
     }

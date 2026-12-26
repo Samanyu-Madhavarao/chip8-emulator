@@ -47,6 +47,10 @@ impl EmuWasm {
         }
     }
 
+    pub fn is_beeping(&self) -> bool {
+        self.chip8.is_beeping()
+    }
+
     pub fn load_game(&mut self, data: Uint8Array) {
         self.chip8.load(&data.to_vec());
     }

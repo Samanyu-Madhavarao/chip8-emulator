@@ -63,6 +63,5 @@ Restart the server and hard-refresh the page (`Ctrl+F5`).
 
 ## Known limitations
 
-- There is no sound.
 - Some flicker is normal, because CHIP-8 games erase and redraw sprites to move them.
 - An unsupported opcode or oversized ROM stops the emulator. Reload the page to recover.

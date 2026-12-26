@@ -18,6 +18,13 @@ export class EmuWasm {
         wasm.emuwasm_draw_screen(this.__wbg_ptr, scale);
     }
     /**
+     * @returns {boolean}
+     */
+    is_beeping() {
+        const ret = wasm.emuwasm_is_beeping(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
      * @param {KeyboardEvent} evt
      * @param {boolean} pressed
      */
