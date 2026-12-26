@@ -1,23 +1,72 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Chip-8 Emulator</title>
-        <meta charset="utf-8">
-    </head>
-    <body>
-        <h1>God I hope this works</h1>
-        <label for="fileinput">Upload a Chip-8 game: </label>
-        <input type="file" id="fileinput" autocomplete="off"/>
-        <br/>
-        <canvas id="canvas">If you see this message, then your browser doesn't support HTML5</canvas>
-        <h3>Controls</h3>
-        <table border="1" cellpadding="8" style="text-align: center">
-            <caption>Keyboard key → CHIP-8 button</caption>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CHIP-8 Emulator</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap">
+    <style>
+        :root {
+            color-scheme: light;
+            --blue: #0059ce;
+            --mid: #0092ca;
+            --sky: #6cd8ff;
+            --pale: #c0efff;
+            --white: #f5feff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 2rem 1rem;
+            background: var(--white);
+            color: #06284f;
+            font: 1rem/1.5 "Chakra Petch", system-ui, sans-serif;
+        }
+        main { max-width: 992px; margin: 0 auto; }
+        h1 { color: var(--blue); margin: 0 0 1rem; font-size: 2.5rem; }
+        h2 { color: var(--blue); margin: 0 0 .75rem; font-size: 1.25rem; }
+        .loader { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1rem; }
+        input[type="file"] { font: inherit; color: inherit; max-width: 100%; }
+        input::file-selector-button {
+            font: 600 1rem "Chakra Petch", system-ui, sans-serif;
+            margin-right: .75rem;
+            padding: .5rem 1rem;
+            border: 0;
+            border-radius: 4px;
+            background: var(--blue);
+            color: var(--white);
+            cursor: pointer;
+        }
+        input:focus-visible { outline: 3px solid var(--mid); outline-offset: 3px; }
+        .screen { background: #000; border: 16px solid var(--blue); border-radius: 12px; }
+        canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+        table { width: 100%; max-width: 24rem; margin-top: 2rem; border-collapse: collapse; text-align: center; }
+        caption { color: var(--blue); font-weight: 700; font-size: 1.25rem; text-align: left; margin-bottom: .5rem; }
+        th, td { border: 1px solid var(--mid); padding: .5rem; }
+        th { background: var(--sky); }
+        tr:nth-child(even) td { background: var(--pale); }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>CHIP-8 Emulator</h1>
+        <div class="loader">
+            <label for="fileinput">Choose a game file:</label>
+            <input type="file" id="fileinput" autocomplete="off">
+        </div>
+        <div class="screen">
+            <canvas id="canvas" width="960" height="480">Your browser doesn't support HTML5 canvas.</canvas>
+        </div>
+        <table>
+            <caption>Controls</caption>
+            <tr><th colspan="4">Keyboard key → CHIP-8 button</th></tr>
             <tr><td>1 → 1</td><td>2 → 2</td><td>3 → 3</td><td>4 → C</td></tr>
             <tr><td>Q → 4</td><td>W → 5</td><td>E → 6</td><td>R → D</td></tr>
             <tr><td>A → 7</td><td>S → 8</td><td>D → 9</td><td>F → E</td></tr>
             <tr><td>Z → A</td><td>X → 0</td><td>C → B</td><td>V → F</td></tr>
         </table>
-    </body>
+        <p>In Pong, move the left paddle with 1 and Q, and the right paddle with 4 and R.</p>
+    </main>
     <script type="module" src="index.js"></script>
+</body>
 </html>
